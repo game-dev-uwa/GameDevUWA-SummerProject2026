@@ -36,6 +36,10 @@ jobs:
         with:
           name: windows
           path: build/windows
+      - name: Add link to Job Summary
+        run: |
+          echo "### Build Ready" >> $GITHUB_STEP_SUMMARY
+          echo "[Download Artifact](${{ steps.upload.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
 
   export-linux:
     name: Linux Export
@@ -62,6 +66,10 @@ jobs:
         with:
           name: linux
           path: build/linux
+      - name: Add link to Job Summary
+        run: |
+          echo "### Build Ready" >> $GITHUB_STEP_SUMMARY
+          echo "[Download Artifact](${{ steps.upload.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
 
   export-mac:
     name: Mac Export
@@ -88,3 +96,7 @@ jobs:
         with:
           name: mac
           path: build/mac
+      - name: Add link to Job Summary
+        run: |
+          echo "### Build Ready" >> $GITHUB_STEP_SUMMARY
+          echo "[Download Artifact](${{ steps.upload.outputs.artifact-url }})" >> $GITHUB_STEP_SUMMARY
