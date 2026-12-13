@@ -3,38 +3,38 @@
 [ext_resource type="PackedScene" uid="uid://ca55ha0scy7t" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://bpx31fwfxq7ih" path="res://scripts/game.gd" id="1_yqjtg"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yqjtg"]
+sky_top_color = Color(0.0885599, 0.0885599, 0.0885599, 1)
+sky_horizon_color = Color(0.09593251, 0.09593251, 0.09593251, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.09593251, 0.09593251, 0.09593251, 1)
+energy_multiplier = 0.0
 
-[sub_resource type="Sky" id="Sky_yqjtg"]
-sky_material = SubResource("ProceduralSkyMaterial_uwrxv")
+[sub_resource type="Sky" id="Sky_lnu2h"]
+sky_material = SubResource("ProceduralSkyMaterial_yqjtg")
 
-[sub_resource type="Environment" id="Environment_lnu2h"]
-background_mode = 2
-sky = SubResource("Sky_yqjtg")
-glow_enabled = true
+[sub_resource type="Environment" id="Environment_lbhrr"]
+background_mode = 1
+sky = SubResource("Sky_lnu2h")
+ambient_light_source = 2
+ambient_light_energy = 0.1
+fog_light_color = Color(0, 0, 0, 1)
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(8.471012e-06, 0.7015092, 0.8670282, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p57ef"]
-albedo_color = Color(0.96862745, 0.4117647, 0.7647059, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_lbhrr"]
 material = SubResource("StandardMaterial3D_p57ef")
-size = Vector2(20, 20)
+size = Vector2(1000, 1000)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yqjtg"]
-data = PackedVector3Array(10, 0, 10, -10, 0, 10, 10, 0, -10, -10, 0, 10, -10, 0, -10, 10, 0, -10)
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_yqjtg"]
 
 [node name="game" type="Node3D" unique_id=672042538]
 script = ExtResource("1_yqjtg")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1823044544]
-environment = SubResource("Environment_lnu2h")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1830067139]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_color = Color(0.22745098, 1, 1, 1)
-shadow_enabled = true
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=995256930]
+environment = SubResource("Environment_lbhrr")
 
 [node name="player" parent="." unique_id=638212956 instance=ExtResource("1_uwrxv")]
 
@@ -45,4 +45,8 @@ mesh = SubResource("PlaneMesh_lbhrr")
 [node name="StaticBody3D" type="StaticBody3D" parent="ground" unique_id=274757403]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ground/StaticBody3D" unique_id=436776294]
-shape = SubResource("ConcavePolygonShape3D_yqjtg")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.032869577, 0)
+shape = SubResource("WorldBoundaryShape3D_yqjtg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=695594157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12271166, 0, -2.791026)
