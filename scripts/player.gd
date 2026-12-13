@@ -19,7 +19,7 @@ var dead = false
 
 func _ready():
 	#pauseMenu = get_tree().get_first_node_in_group("pauseMenu")
-	pass
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 #func hit() -> void:
 #	$AudioStreamPlayer3D.play()
@@ -31,20 +31,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		yaw.rotate_y(-event.relative.x * SENSITIVITY)
 		pitch.rotate_x(-event.relative.y * SENSITIVITY)
 		pitch.rotation.x = clamp(pitch.rotation.x, -PI/2, PI/2)
-		
 
-		
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("esc"):
+		if get_tree().paused == false:
+			get_tree().paused = true
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			get_node("PauseMenu").show()
+
 	# Add the gravity.
-	#if Input.is_action_just_pressed("Esc") and not pauseMenu.isPaused and not pauseMenu.escDead and not get_parent().gameover and not win.visible:
-	#	crosshair.visible = false
-	#	pauseMenu.isPaused = true
-	#	pauseMenu.visible = true
-	# get_tree().paused = true
-	#	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		
-		
 	if Input.is_action_pressed("run"):
 		sprintSpeed = 1.5
 	else:
