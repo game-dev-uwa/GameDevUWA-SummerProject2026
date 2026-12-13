@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://css7y84u7xyh3"]
+
+[ext_resource type="Script" uid="uid://bbglcfyxfyvl4" path="res://oxygen.gd" id="1_wsc0g"]
+
+[sub_resource type="Gradient" id="Gradient_qree1"]
+colors = PackedColorArray(0, 0, 1, 1, 0, 1, 1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dgqs4"]
+gradient = SubResource("Gradient_qree1")
+
+[node name="ResourceUI" type="Control" unique_id=1431816151]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OxygenBar" type="TextureProgressBar" parent="." unique_id=810916111]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 60.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = SubResource("GradientTexture1D_dgqs4")
+tint_under = Color(1, 0, 1, 1)
+tint_over = Color(1, 0, 0, 1)
+tint_progress = Color(0, 1, 1, 1)
+script = ExtResource("1_wsc0g")
+
+[node name="OutOfOxygen" type="RichTextLabel" parent="." unique_id=349660729]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 60.0
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+text = "YOU DIED!!!!"
+horizontal_alignment = 1
+resize_font_to_fit = true

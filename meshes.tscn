@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dd08vwq8vrvge"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v1q5o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yhjyq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v1q5o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pcwuq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bew7s"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pcwuq"]
+
+[node name="meshes" type="Node3D" unique_id=456321497]
+
+[node name="Seafloor" type="MeshInstance3D" parent="." unique_id=321104227]
+mesh = SubResource("BoxMesh_v1q5o")
+surface_material_override/0 = SubResource("StandardMaterial3D_yhjyq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Seafloor" unique_id=2137240901]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Seafloor/StaticBody3D" unique_id=1079005455]
+shape = SubResource("BoxShape3D_v1q5o")
+
+[node name="Generator" type="MeshInstance3D" parent="." unique_id=767363046]
+mesh = SubResource("BoxMesh_pcwuq")
+surface_material_override/0 = SubResource("StandardMaterial3D_bew7s")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Generator" unique_id=232073567]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Generator/StaticBody3D" unique_id=1002593595]
+shape = SubResource("BoxShape3D_pcwuq")

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d4leygelw1uvr"]
+
+[ext_resource type="Script" uid="uid://ry50y5k1bngq" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://css7y84u7xyh3" path="res://oxygen_bar.tscn" id="2_onrkg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kne1u"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kpjcp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0rwas"]
+
+[node name="Player" type="CharacterBody3D" unique_id=457198052]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=63195897]
+shape = SubResource("CylinderShape3D_kne1u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1507794459]
+mesh = SubResource("CylinderMesh_kpjcp")
+surface_material_override/0 = SubResource("StandardMaterial3D_0rwas")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=604856551]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 1, 0)
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1034537844]
+
+[node name="ResourceUI" parent="." unique_id=1431816151 instance=ExtResource("2_onrkg")]
