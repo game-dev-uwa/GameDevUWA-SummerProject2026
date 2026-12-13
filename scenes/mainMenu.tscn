@@ -1,3 +1,53 @@
 [gd_scene format=3 uid="uid://cqtcfui8rs3fw"]
 
-[node name="Node2D" type="Node2D" unique_id=1050215834]
+[ext_resource type="Script" uid="uid://cc1q7t2oqhe1k" path="res://scripts/main_menu.gd" id="1_3d1i7"]
+[ext_resource type="Texture2D" uid="uid://c3kim7on22c6w" path="res://icon.svg" id="1_qkhwq"]
+
+[node name="mainMenu" type="Control" unique_id=1692018794]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3d1i7")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1558257760]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=821775641]
+propagate_maximum_size = false
+layout_mode = 2
+alignment = 1
+
+[node name="startButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1567793256]
+layout_mode = 2
+texture_normal = ExtResource("1_qkhwq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenterContainer/VBoxContainer/startButton" unique_id=1618621671]
+layout_mode = 0
+offset_right = 134.0
+offset_bottom = 40.0
+text = "goofy ahh button"
+fit_content = true
+autowrap_mode = 0
+
+[node name="quitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=2085661733]
+layout_mode = 2
+texture_normal = ExtResource("1_qkhwq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenterContainer/VBoxContainer/quitButton" unique_id=200094599]
+layout_mode = 0
+offset_right = 134.0
+offset_bottom = 40.0
+text = "goofy ahh button"
+fit_content = true
+autowrap_mode = 0
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/startButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/quitButton" to="." method="_on_quit_button_pressed"]
