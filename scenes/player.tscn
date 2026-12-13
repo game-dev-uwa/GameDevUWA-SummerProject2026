@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ca55ha0scy7t"]
+
+[ext_resource type="Texture2D" uid="uid://c3kim7on22c6w" path="res://icon.svg" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://kurjtars2wm6" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g2els"]
+
+[node name="player" type="CharacterBody3D" unique_id=638212956]
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057436337]
+shape = SubResource("CapsuleShape3D_qhqgy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=772459742]
+mesh = SubResource("CapsuleMesh_g2els")
+
+[node name="yaw" type="Node3D" parent="." unique_id=85454279]
+
+[node name="pitch" type="Node3D" parent="yaw" unique_id=1548777042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6624218, 0)
+
+[node name="Camera3D" type="Camera3D" parent="yaw/pitch" unique_id=1813087058]
+
+[node name="Control" type="Control" parent="." unique_id=2015985167]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="crosshair" type="Sprite2D" parent="Control" unique_id=855298029]
+texture = ExtResource("1_3vyb7")
