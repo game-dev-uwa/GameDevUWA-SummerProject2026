@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const SPEED = 2.0
+const JUMP_VELOCITY = 1.5
 const SENSITIVITY = 0.005
 
 @onready var cam = $yaw/pitch/Camera3D
@@ -39,26 +39,32 @@ func _physics_process(delta: float) -> void:
 			get_tree().paused = true
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			get_node("PauseMenu").show()
-
-	# Add the gravity.
-	if Input.is_action_pressed("run"):
-		sprintSpeed = 1.5
-	else:
-		sprintSpeed = 1
 	
 	if not dead:
 		if not is_on_floor():
 			velocity.y -= gravity * delta
+			velocity.y = clamp(velocity.y, -3, 3)
 
 		# Handle jump.
-		if Input.is_action_just_pressed("jump") and is_on_floor():
-			velocity.y = JUMP_VELOCITY
+		if Input.is_action_just_pressed("jump"):
+			if is_on_floor():
+				velocity.y = JUMP_VELOCITY
+		else:
+			if Input.is_action_pressed("jump") and not is_on_floor():
+				velocity.y = JUMP_VELOCITY
 
 		# Get the input direction and handle the movement/deceleration.
 		# As good practice, you should replace UI actions with custom gameplay actions.
 		var input_dir := Input.get_vector("back", "forward", "left", "right")
-
+		
 		var movement_dir_3d = yaw.basis.x * input_dir.y - yaw.basis.z * input_dir.x * sprintSpeed
+		
+		
+		if Input.is_action_pressed("run"):
+			#sprintSpeed = 1.5
+			velocity = movement_dir_3d * 5
+		#else:
+			#sprintSpeed = 1
 		
 		position += movement_dir_3d * SPEED * delta
 		
@@ -69,9 +75,9 @@ func _physics_process(delta: float) -> void:
 		#	get_parent().add_child(bulletInstance)
 		#	gun_anim.play("shoot")
 		#	gun.get_node("AudioStreamPlayer3D").play()
-			
-		
-		
+	var horizontal = Vector2(velocity.x, velocity.z).move_toward(Vector2.ZERO, 0.05)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.y
 
 	move_and_slide()
 	
