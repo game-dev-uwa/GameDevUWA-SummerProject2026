@@ -30,6 +30,7 @@ jobs:
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "Linux" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
       - name: Upload Artifact
+        id: upload
         uses: actions/upload-artifact@v4
         with:
           name: linux
